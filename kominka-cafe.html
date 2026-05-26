@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>古民家カフェ 結 -Yui-</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #f5f0e8;
+      --warm-beige: #e8dcc8;
+      --dark-brown: #2c1a0e;
+      --mid-brown: #6b3f1f;
+      --light-brown: #a0693a;
+      --matcha: #5a6b3a;
+      --dark-matcha: #3d4a28;
+      --gold: #b8924a;
+      --charcoal: #2a2420;
+      --text-dark: #1a1209;
+      --text-mid: #4a3728;
+      --text-light: #7a6555;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Serif JP', serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1.2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(245, 240, 232, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(184, 146, 74, 0.2);
+    }
+
+    .nav-logo {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--dark-brown);
+      letter-spacing: 0.15em;
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      font-size: 0.7rem;
+      display: block;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      color: var(--text-mid);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ===== HERO ===== */
+    .hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(44,26,14,0.75) 0%, rgba(44,26,14,0.3) 50%, rgba(90,107,58,0.4) 100%),
+        url('https://images.unsplash.com/photo-1611048267451-e6ed903d4a38?w=1600&q=80') center/cover no-repeat;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 0 6rem;
+      max-width: 700px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 300;
+      letter-spacing: 0.5em;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.3s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 700;
+      color: #f5f0e8;
+      line-height: 1.1;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.5s forwards;
+    }
+
+    .hero-title .sub {
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-weight: 300;
+      display: block;
+      letter-spacing: 0.4em;
+      color: rgba(245,240,232,0.7);
+      margin-top: 0.5rem;
+    }
+
+    .hero-desc {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 2;
+      color: rgba(245,240,232,0.85);
+      margin-top: 2rem;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.7s forwards;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1rem 2.5rem;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-decoration: none;
+      transition: all 0.4s;
+      opacity: 0;
+      animation: fadeUp 1s 0.9s forwards;
+    }
+
+    .hero-btn:hover {
+      background: var(--gold);
+      color: var(--dark-brown);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 3rem;
+      right: 4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeIn 1s 1.5s forwards;
+    }
+
+    .hero-scroll span {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: rgba(245,240,232,0.6);
+      writing-mode: vertical-rl;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+      animation: scrollAnim 2s infinite;
+    }
+
+    /* ===== SECTION BASE ===== */
+    section { padding: 8rem 6rem; }
+
+    .section-label {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 300;
+      letter-spacing: 0.5em;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--dark-brown);
+      letter-spacing: 0.1em;
+      line-height: 1.3;
+    }
+
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      margin: 1.5rem 0;
+    }
+
+    /* ===== CONCEPT ===== */
+    .concept {
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .concept-text p {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 2.2;
+      color: var(--text-mid);
+      margin-bottom: 1.2rem;
+    }
+
+    .concept-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 240px 240px;
+      gap: 12px;
+    }
+
+    .concept-img {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .concept-img:first-child {
+      grid-row: 1 / 3;
+    }
+
+    .concept-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .concept-img:hover img { transform: scale(1.05); }
+
+    /* ===== MENU ===== */
+    .menu-section {
+      background: var(--dark-brown);
+      color: var(--cream);
+    }
+
+    .menu-section .section-title { color: var(--cream); }
+
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 4rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .menu-item {
+      position: relative;
+      height: 380px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      filter: brightness(0.8);
+    }
+
+    .menu-item:hover img {
+      transform: scale(1.08);
+      filter: brightness(0.6);
+    }
+
+    .menu-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(44,26,14,0.9) 0%, transparent 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem;
+    }
+
+    .menu-item-tag {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-item-name {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #f5f0e8;
+      margin-bottom: 0.3rem;
+    }
+
+    .menu-item-price {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.8rem;
+      color: var(--gold);
+    }
+
+    .menu-item-desc {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.8rem;
+      color: rgba(245,240,232,0.7);
+      line-height: 1.8;
+      margin-top: 0.8rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.4s;
+    }
+
+    .menu-item:hover .menu-item-desc {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== SPACE ===== */
+    .space-section {
+      background: var(--warm-beige);
+    }
+
+    .space-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      margin-top: 4rem;
+      align-items: start;
+    }
+
+    .space-features {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .space-feature {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.2rem;
+    }
+
+    .feature-text h4 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1rem;
+      color: var(--dark-brown);
+      margin-bottom: 0.4rem;
+    }
+
+    .feature-text p {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+
+    .space-photo {
+      position: relative;
+      height: 500px;
+    }
+
+    .space-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .space-photo-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      left: -1.5rem;
+      background: var(--dark-brown);
+      color: var(--cream);
+      padding: 1.5rem;
+      width: 160px;
+      text-align: center;
+    }
+
+    .space-photo-badge .num {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      display: block;
+    }
+
+    .space-photo-badge .label {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: rgba(245,240,232,0.7);
+    }
+
+    /* ===== ACCESS ===== */
+    .access-section {
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .access-info {
+      margin-top: 3rem;
+    }
+
+    .access-row {
+      display: flex;
+      gap: 2rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(107,63,31,0.15);
+    }
+
+    .access-row:first-child {
+      border-top: 1px solid rgba(107,63,31,0.15);
+    }
+
+    .access-label {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--text-light);
+      width: 80px;
+      flex-shrink: 0;
+      padding-top: 0.1rem;
+    }
+
+    .access-value {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.8;
+    }
+
+    .access-map {
+      background: var(--warm-beige);
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-placeholder {
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(rgba(184,146,74,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(184,146,74,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .map-pin {
+      width: 24px;
+      height: 24px;
+      background: var(--gold);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      position: relative;
+    }
+
+    .map-pin::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      background: var(--cream);
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .map-address {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    /* ===== RESERVATION ===== */
+    .reservation-section {
+      background: var(--matcha);
+      text-align: center;
+      padding: 6rem;
+    }
+
+    .reservation-section .section-label { color: rgba(245,240,232,0.6); }
+    .reservation-section .section-title { color: var(--cream); }
+
+    .reservation-section p {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: rgba(245,240,232,0.8);
+      line-height: 2;
+      margin: 1.5rem auto 3rem;
+      max-width: 500px;
+    }
+
+    .reservation-section .divider { margin: 1.5rem auto; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1.2rem 3rem;
+      background: var(--gold);
+      color: var(--dark-brown);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: #c9a358;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1.2rem 3rem;
+      background: transparent;
+      color: var(--cream);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-decoration: none;
+      border: 1px solid rgba(245,240,232,0.4);
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-left: 1rem;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cream);
+      background: rgba(245,240,232,0.1);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--charcoal);
+      color: rgba(245,240,232,0.5);
+      padding: 4rem 6rem 2rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 4rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(245,240,232,0.1);
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.5rem;
+      color: var(--cream);
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand-sub {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+    }
+
+    .footer-desc {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.85rem;
+      font-weight: 300;
+      line-height: 2;
+      margin-top: 1rem;
+    }
+
+    .footer-nav-title {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .footer-links a {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: rgba(245,240,232,0.5);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== SNS ===== */
+    .sns-bar {
+      background: var(--dark-brown);
+      padding: 2rem 6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sns-label {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: rgba(245,240,232,0.5);
+    }
+
+    .sns-icons {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .sns-icon {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(245,240,232,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(245,240,232,0.5);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-family: 'Noto Sans JP', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .sns-icon:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes scrollAnim {
+      0%, 100% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== QUOTE ===== */
+    .quote-section {
+      background: var(--warm-beige);
+      text-align: center;
+      padding: 5rem 10rem;
+    }
+
+    .quote-text {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      font-weight: 400;
+      color: var(--dark-brown);
+      line-height: 2.5;
+      letter-spacing: 0.2em;
+    }
+
+    .quote-author {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    結 YUI
+    <span>KOMINKA CAFE</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#concept">CONCEPT</a></li>
+    <li><a href="#menu">MENU</a></li>
+    <li><a href="#space">SPACE</a></li>
+    <li><a href="#access">ACCESS</a></li>
+    <li><a href="#reserve">RESERVE</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">KOMINKA CAFE — Since 2018</p>
+    <h1 class="hero-title">
+      古民家カフェ
+      <span class="sub">- 結 -</span>
+    </h1>
+    <p class="hero-desc">
+      築150年の古民家が、静かな時を刻む場所へ。<br>
+      日本の美意識と現代のくつろぎが、ここに結ばれます。
+    </p>
+    <a href="#concept" class="hero-btn">DISCOVER MORE →</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-section reveal">
+  <p class="quote-text">
+    「一期一会」<br>
+    この一杯、この時間、この出会いを<br>
+    大切に。
+  </p>
+  <p class="quote-author">— 古民家カフェ 結 PHILOSOPHY</p>
+</div>
+
+<!-- CONCEPT -->
+<section class="concept" id="concept">
+  <div class="concept-text reveal">
+    <span class="section-label">CONCEPT</span>
+    <h2 class="section-title">時を超えた<br>くつろぎの場所</h2>
+    <div class="divider"></div>
+    <p>江戸後期に建てられた古民家を丁寧に修復し、現代のカフェとして生まれ変わらせました。太い梁、土壁、障子越しの柔らかな光——日本建築の美しさをそのままに、皆様をお迎えします。</p>
+    <p>地元農家から届く新鮮な食材を使った手作りのスイーツと、丁寧に淹れたお茶や珈琲で、日常の喧騒を忘れるひとときをお届けします。</p>
+    <p>時間がゆっくりと流れるこの場所で、大切な人との語らいを。一人静かに本を読む午後を。ここはそんな「あなたの居場所」です。</p>
+  </div>
+  <div class="concept-images reveal">
+    <div class="concept-img">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="古民家の外観">
+    </div>
+    <div class="concept-img">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80" alt="珈琲">
+    </div>
+    <div class="concept-img">
+      <img src="https://images.unsplash.com/photo-1587217406975-f6d4df0a5dca?w=400&q=80" alt="和の空間">
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header reveal">
+    <div>
+      <span class="section-label">MENU</span>
+      <h2 class="section-title">こだわりの一品</h2>
+      <div class="divider"></div>
+    </div>
+    <a href="#" style="font-family:'Noto Sans JP',sans-serif;font-size:0.75rem;letter-spacing:0.3em;color:var(--gold);text-decoration:none;">FULL MENU →</a>
+  </div>
+
+  <div class="menu-grid reveal">
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=600&q=80" alt="抹茶パフェ">
+      <div class="menu-item-overlay">
+        <span class="menu-item-tag">SWEETS</span>
+        <p class="menu-item-name">宇治抹茶パフェ</p>
+        <p class="menu-item-price">¥1,280</p>
+        <p class="menu-item-desc">京都産の上質な抹茶を使用した贅沢なパフェ。白玉、あんこ、抹茶ゼリーが層をなします。</p>
+      </div>
+    </div>
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="ハンドドリップ珈琲">
+      <div class="menu-item-overlay">
+        <span class="menu-item-tag">DRINK</span>
+        <p class="menu-item-name">ハンドドリップ珈琲</p>
+        <p class="menu-item-price">¥750</p>
+        <p class="menu-item-desc">豆の産地にこだわり、一杯一杯丁寧にドリップ。その日の気候に合わせた温度と抽出で。</p>
+      </div>
+    </div>
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80" alt="和スイーツプレート">
+      <div class="menu-item-overlay">
+        <span class="menu-item-tag">SET</span>
+        <p class="menu-item-name">季節の和菓子セット</p>
+        <p class="menu-item-price">¥1,580</p>
+        <p class="menu-item-desc">旬の素材を使った自家製和菓子3種と、お好みのお茶のセット。季節ごとに変わります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPACE -->
+<section class="space-section" id="space">
+  <div class="reveal">
+    <span class="section-label">SPACE</span>
+    <h2 class="section-title">空間のご案内</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="space-grid">
+    <div class="reveal">
+      <p style="font-family:'Noto Serif JP',serif;font-size:0.95rem;font-weight:300;line-height:2.2;color:var(--text-mid);margin-bottom:2rem;">
+        築150年の歴史ある建物を、できる限り本来の姿で残しました。囲炉裏のある土間、縁側から見える日本庭園、掘りごたつのある座敷。それぞれの空間で、異なるくつろぎをお楽しみください。
+      </p>
+      <div class="space-features">
+        <div class="space-feature">
+          <div class="feature-icon">囲</div>
+          <div class="feature-text">
+            <h4>囲炉裏席</h4>
+            <p>本物の囲炉裏を囲む特別な席。冬は炭火の暖かさで、夏は涼やかな風で。4名様まで。</p>
+          </div>
+        </div>
+        <div class="space-feature">
+          <div class="feature-icon">縁</div>
+          <div class="feature-text">
+            <h4>縁側テラス</h4>
+            <p>日本庭園を眺める縁側席。四季折々の風景とともに、ゆったりとした時間を。2名様まで。</p>
+          </div>
+        </div>
+        <div class="space-feature">
+          <div class="feature-icon">座</div>
+          <div class="feature-text">
+            <h4>掘りごたつ座敷</h4>
+            <p>足を伸ばしてゆっくりできる和室。グループでの利用も可能。最大8名様まで。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" style="position:relative;">
+      <div class="space-photo">
+        <img src="https://images.unsplash.com/photo-1585664811087-47f65abbad64?w=600&q=80" alt="古民家の空間">
+      </div>
+      <div class="space-photo-badge">
+        <span class="num">150</span>
+        <span class="label">年の歴史</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section class="access-section" id="access">
+  <div class="reveal">
+    <span class="section-label">ACCESS</span>
+    <h2 class="section-title">アクセス</h2>
+    <div class="divider"></div>
+    <div class="access-info">
+      <div class="access-row">
+        <span class="access-label">住所</span>
+        <span class="access-value">〒604-8001<br>京都府京都市中京区三条通烏丸東入梅忠町88</span>
+      </div>
+      <div class="access-row">
+        <span class="access-label">電話</span>
+        <span class="access-value">075-000-0000</span>
+      </div>
+      <div class="access-row">
+        <span class="access-label">営業時間</span>
+        <span class="access-value">月・水〜日 11:00 〜 18:00<br>火曜定休（祝日の場合は翌日）</span>
+      </div>
+      <div class="access-row">
+        <span class="access-label">アクセス</span>
+        <span class="access-value">地下鉄烏丸御池駅 2番出口より徒歩3分<br>駐車場なし（近隣コインパーキングをご利用ください）</span>
+      </div>
+      <div class="access-row">
+        <span class="access-label">予約</span>
+        <span class="access-value">電話またはWEBにてご予約承ります<br>席数に限りがございますので事前予約をおすすめします</span>
+      </div>
+    </div>
+  </div>
+  <div class="access-map reveal">
+    <div class="map-placeholder">
+      <div class="map-pin"></div>
+      <p class="map-address">
+        古民家カフェ 結<br>
+        <span style="font-size:0.75rem;color:var(--text-light);">京都市中京区 烏丸御池より徒歩3分</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation-section" id="reserve">
+  <span class="section-label">RESERVATION</span>
+  <h2 class="section-title reveal">ご予約・お問い合わせ</h2>
+  <div class="divider"></div>
+  <p class="reveal">
+    大切なひとときを、ゆとりある空間でお過ごしいただくために、<br>
+    事前のご予約をおすすめしております。
+  </p>
+  <div class="reveal">
+    <a href="tel:075-000-0000" class="btn-primary">📞 電話でご予約</a>
+    <a href="#" class="btn-secondary">WEBでご予約 →</a>
+  </div>
+</section>
+
+<!-- SNS BAR -->
+<div class="sns-bar">
+  <span class="sns-label">FOLLOW US</span>
+  <div class="sns-icons">
+    <a href="#" class="sns-icon">IG</a>
+    <a href="#" class="sns-icon">FB</a>
+    <a href="#" class="sns-icon">TW</a>
+    <a href="#" class="sns-icon">LN</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <span class="footer-brand">結 YUI</span>
+      <span class="footer-brand-sub">KOMINKA CAFE</span>
+      <p class="footer-desc">
+        築150年の古民家で、日本の美と現代のくつろぎが交わる場所。京都・烏丸御池にて、皆様をお待ちしております。
+      </p>
+    </div>
+    <div>
+      <p class="footer-nav-title">NAVIGATION</p>
+      <ul class="footer-links">
+        <li><a href="#concept">コンセプト</a></li>
+        <li><a href="#menu">メニュー</a></li>
+        <li><a href="#space">空間</a></li>
+        <li><a href="#access">アクセス</a></li>
+        <li><a href="#reserve">ご予約</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-nav-title">INFO</p>
+      <ul class="footer-links">
+        <li><a href="#">プライバシーポリシー</a></li>
+        <li><a href="#">特定商取引法に基づく表示</a></li>
+        <li><a href="#">貸切・ご宴会</a></li>
+        <li><a href="#">メディア掲載</a></li>
+        <li><a href="#">採用情報</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 古民家カフェ 結 All Rights Reserved.</span>
+    <span style="font-family:'Noto Sans JP',sans-serif;letter-spacing:0.2em;">KYOTO, JAPAN</span>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      nav.style.boxShadow = '0 2px 20px rgba(44,26,14,0.1)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>
